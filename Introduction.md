@@ -2,7 +2,7 @@
 
 A KSP library to improve Compose Navigation. 
 It reduces boilerplate and error-prone code. 
-Passing arguments between screens is type-safe and you won't need to update multiple source files every time you add or remove a screen, the navigation graph will be updated automatically.
+Passing arguments between screens is type-safe and you won't need to update multiple source files every time you add or remove a screen. The navigation graph is updated automatically.
 
 ## Usage
 
@@ -20,7 +20,7 @@ fun HomeScreen(
 NOTE: You can use `DestinationsNavigator` instead of `NavController` to make these Composables testable and "previewable". Read more in [Going deeper](#Going-deeper)
 
 2. Build the project (f.e: Build > Make Project) to make KSP generate `HomeScreenDestination` and `Destinations` files.
-Each `@Destination` will generate a Destination object, so do this everytime you need to access new Destination objects.
+Each `@Destination` will generate a Destination object, so do this every time you need to access new Destination objects.
 
 3. Replace your `NavHost` call with `Destinations.NavHost` (or if using a `Scaffold`, then replace it with `Destinations.Scaffold`). 
 You can also remove the builder blocks, you won't be needing them anymore.
@@ -53,7 +53,7 @@ fun UserScreen(
 navController.navigate(UserScreenDestination.withArgs(userId = 1))
 ```
 
-That's it! No messing with `NavType`, weird routes, bundles and strings. All this will be taken care for you.
+That's it! No messing with `NavType`, weird routes, bundles and strings. All this will be taken care of for you.
 
 6. Oh and by the way, what if the destination has default arguments? Wouldn't it be nice if you could just use Kotlin default parameters feature?
 Well, that is exactly how you do it:
