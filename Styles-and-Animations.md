@@ -20,7 +20,7 @@ The class has to be a subclass of the `sealed interface DestinationStyle`.
 ### Default Style
 
 As you probably have guessed, this is the style that's going to be applied to all Destinations that don't explicitly use another style.
-This usually means that no animation and no other special style is used when navigating to it, but, if you're using Accompanist Navigation-Animation dependency, you will be able to change this default to have some kind of custom animation.
+This usually means that no animation and no other special style is used when navigating to it, but, if you're using Accompanist Navigation-Animation dependency, you will be able to change this default to actually have a custom animation.
 
 ### Dialog Style
 
