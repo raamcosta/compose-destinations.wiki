@@ -4,11 +4,6 @@ A KSP library to improve Compose Navigation.
 It reduces boilerplate and error-prone code. 
 Passing arguments between screens is type-safe and you won't need to update multiple source files every time you add or remove a screen, the navigation graph will be updated automatically.
 
-## Table of contents
-
-* [Usage](#usage)
-* [Going deeper](#going-deeper)
-
 ## Usage
 
 1. Start by annotating the Composable functions that you want to add to the navigation graph with `@Destination`.
