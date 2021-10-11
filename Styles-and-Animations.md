@@ -1,0 +1,159 @@
+Compose Destinations allows you to define different styles for your Composable screens. <br/> 
+These "styles" describe the way the Composable enters and leaves the screen or how it is shown.
+
+Each destination can have one of these styles:
+
+- [Default](#default-style)
+- [Dialog](#dialog-style)
+- [BottomSheet](#bottomsheet-style)
+- [Animated](#animated-style)
+
+The way you can choose this is by passing the `style` argument to the `@Destination` annotation, example:
+
+```kotlin
+@Destination(style = DestinationStyle.Dialog::class)
+@Composable
+fun SomeScreen() { /*...*/ }
+```
+The class has to be a subclass of the `sealed interface DestinationStyle`.
+
+### Default Style
+
+As you probably have guessed, this is the style that's going to be applied to all Destinations that don't explicitly use another style.
+This usually means that no animation and no other special style is used when navigating to it, but, if you're using Accompanist Navigation-Animation dependency, you will be able to change this default to have some kind of custom animation.
+
+### Dialog Style
+
+This style will make your Composable be displayed as a dialog above the previous screen. <br/>
+`DestinationStyle.Dialog` is also an interface with a `DialogProperties` field. This enables you to create specific configurations of Dialogs subclassing it with an `object`. Then you can pass that object's class to the style argument, for example:
+
+```kotlin
+object NonDismissableDialog : DestinationStyle.Dialog {
+    override val properties = DialogProperties(
+        dismissOnClickOutside = false,
+        dismissOnBackPress = false,
+    )
+}
+```
+
+```kotlin
+@Destination(style = NonDismissableDialog::class)
+@Composable
+fun SomeDialogScreen() { /*...*/ }
+```
+
+If you declare the style as `style = DestinationStyle.Dialog::class`, then the default `DialogProperties` will be used.
+
+### BottomSheet Style
+
+This style requires you to add [Accompanist Material](https://github.com/google/accompanist/tree/main/navigation-material) Dependency to your app's gradle file. There is a compile-time check that will throw an error if you don't.
+There is currently no support to change parameters for each destination, so the `DestinationStyle.BottomSheet` is a simple object that you can't subclass. Here is how to apply it:
+
+```kotlin
+@Destination(style = DestinationStyle.BottomSheet::class)
+@Composable
+fun SomeBottomSheetScreen() { /*...*/ }
+```
+
+That said, you can define properties of all your bottom sheet destinations. You'll notice that `Destinations.NavHost` and `Destinations.Scaffold` methods will contain a new parameter after including the Accompanist Material dependency for that purpose:
+
+```kotlin
+Destinations.NavHost(
+    bottomSheetParams = {
+        sheetShape(RoundedCornerShape(16.dp))
+        //other similar methods available
+    },
+)
+```
+
+### Animated Style
+
+The animated style enables you to define custom animations for your screen transitions. It requires the [Accompanist Navigation-Animation](https://github.com/google/accompanist/tree/main/navigation-animation) dependency. With this, you can then subclass the generated `AnimatedDestinationStyle` interface with an object class and define the enter and exit transitions with normal animation APIs. 
+
+<details>
+  <summary>ProfileTransitions.kt</summary>
+
+```kotlin
+@OptIn(ExperimentalAnimationApi::class)
+object ProfileTransitions : AnimatedDestinationStyle {
+
+    override fun AnimatedContentScope<String>.enterTransition(
+        initial: Destination?,
+        target: Destination?
+    ): EnterTransition? {
+
+        return when (initial) {
+            GreetingDestination ->
+                slideInHorizontally(
+                    initialOffsetX = { 1000 },
+                    animationSpec = tween(700)
+                )
+            else -> null
+        }
+    }
+
+    override fun AnimatedContentScope<String>.exitTransition(
+        initial: Destination?,
+        target: Destination?
+    ): ExitTransition? {
+        when (target) {
+            GreetingDestination ->
+                slideOutHorizontally(
+                    targetOffsetX = { -1000 },
+                    animationSpec = tween(700)
+                )
+            else -> null
+        }
+    }
+
+    override fun AnimatedContentScope<String>.popEnterTransition(
+        initial: Destination?,
+        target: Destination?
+    ): EnterTransition? {
+
+        return when (initial) {
+            GreetingDestination ->
+                slideInHorizontally(
+                    initialOffsetX = { -1000 },
+                    animationSpec = tween(700)
+                )
+            else -> null
+        }
+    }
+
+    override fun AnimatedContentScope<String>.popExitTransition(
+        initial: Destination?,
+        target: Destination?
+    ): ExitTransition? {
+
+        return when (target) {
+            GreetingDestination ->
+                slideOutHorizontally(
+                    targetOffsetX = { 1000 },
+                    animationSpec = tween(700)
+                )
+            else -> null
+        }
+    }
+}
+```
+</details>
+
+```kotlin
+@Destination(style = ProfileTransitions::class)
+@Composable
+fun ProfileScreen() { /*...*/ }
+```
+
+(The reason we have to generate `AnimatedDestinationStyle` is that we want to expose `Destination` which also needs to be generated to be sealed with the generated Destinations on your app's module.)
+
+
+`Destinations.NavHost` and `Destinations.Scaffold` will contain a new parameter to define the default animations. This will make it so that all destinations with no specified style, will actually enter and exit as defined in that parameter. 
+
+```kotlin
+Destinations.Scaffold(
+    // This is equivalent to the default when using Accompanist Navigation-Animation (that's why a pre-built instance is available)
+    // but you can also create your instances of DefaultAnimationParams here. 
+    defaultAnimationParams = DefaultAnimationParams.ACCOMPANIST_FADING,
+)
+```
