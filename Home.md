@@ -7,10 +7,7 @@ Passing arguments between screens is type-safe and you won't need to update mult
 ## Table of contents
 
 * [Usage](#usage)
-* [Setup](#setup)
 * [Going deeper](#going-deeper)
-* [Current state](#current-state)
-* [License](#license)
 
 ## Usage
 
