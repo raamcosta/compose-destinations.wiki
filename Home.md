@@ -1,4 +1,4 @@
-## Home (🚧 Temporarily the OLD README 🚧)
+## 🚧 Temporarily the OLD README 🚧
 
 A KSP library to improve Compose Navigation. 
 It reduces boilerplate and error-prone code. 
