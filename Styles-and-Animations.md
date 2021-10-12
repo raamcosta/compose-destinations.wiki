@@ -68,16 +68,20 @@ Destinations.NavHost(
 
 ### Animated Style
 
-The animated style enables you to define custom animations for your screen transitions. It requires the [Accompanist Navigation-Animation](https://github.com/google/accompanist/tree/main/navigation-animation) dependency. With this, you can then subclass the generated `AnimatedDestinationStyle` interface with an object class and define the enter and exit transitions with normal animation APIs. 
-
-<details>
-  <summary>ProfileTransitions.kt</summary>
+The animated style enables you to define custom animations for your screen transitions. It requires the [Accompanist Navigation-Animation](https://github.com/google/accompanist/tree/main/navigation-animation) dependency. With this, you can then subclass the generated `AnimatedDestinationStyle` interface with an object class and define the enter and exit transitions with normal animation APIs.
 
 ```kotlin
 @OptIn(ExperimentalAnimationApi::class)
 object ProfileTransitions : AnimatedDestinationStyle {
 
     override fun AnimatedContentScope<String>.enterTransition(
+    //...
+```
+<details>
+  <summary>(expand to see the rest of ProfileTransitions.kt)</summary>
+
+```kotlin
+    //...
         initial: Destination?,
         target: Destination?
     ): EnterTransition? {
@@ -157,3 +161,5 @@ Destinations.Scaffold(
     defaultAnimationParams = DefaultAnimationParams.ACCOMPANIST_FADING,
 )
 ```
+
+Finally, if you're explicitly passing in the nav controller to `Destinations.NavHost` or `Destinations.Scaffold`, then you must use `rememberAnimatedNavController()` instead of `rememberNavController()`.
