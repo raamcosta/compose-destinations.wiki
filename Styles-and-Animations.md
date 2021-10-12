@@ -162,4 +162,4 @@ Destinations.Scaffold(
 )
 ```
 
-Finally, if you're explicitly passing in the nav controller to `Destinations.NavHost` or `Destinations.Scaffold`, then you must use `rememberAnimatedNavController()` instead of `rememberNavController()`.
+Finally, if you're explicitly passing in the nav controller to `Destinations.NavHost` or `Destinations.Scaffold`, then you should use `Destinations.rememberNavController()`. Under the hood, it calls the correct function between `rememberAnimatedNavController()` and `rememberNavController()` depending on the case. This way you don't need to worry about which one to use.
