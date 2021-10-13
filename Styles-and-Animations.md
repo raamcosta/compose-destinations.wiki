@@ -52,10 +52,11 @@ There is currently no support to change parameters for each destination, so the 
 ```kotlin
 @Destination(style = DestinationStyle.BottomSheet::class)
 @Composable
-fun SomeBottomSheetScreen() { /*...*/ }
+fun ColumnScope.SomeBottomSheetScreen() { /*...*/ }
 ```
 
-That said, you can define properties of all your bottom sheet destinations. You'll notice that `Destinations.NavHost` and `Destinations.Scaffold` methods will contain a new parameter after including the Accompanist Material dependency for that purpose:
+Notice the `ColumnScope` receiver. This is optional if you're using the bottom sheet style and the reason is that the bottom sheet is internally placed inside a Column, so you can potentially do things that are only possible within that type of scope without using another Column.
+You can define default properties to all your bottom sheet destinations. You'll notice that `Destinations.NavHost` and `Destinations.Scaffold` methods will contain a new parameter after including the Accompanist Material dependency for that purpose:
 
 ```kotlin
 Destinations.NavHost(
@@ -146,12 +147,12 @@ object ProfileTransitions : AnimatedDestinationStyle {
 ```kotlin
 @Destination(style = ProfileTransitions::class)
 @Composable
-fun ProfileScreen() { /*...*/ }
+fun AnimatedVisibilityScope.ProfileScreen() { /*...*/ }
 ```
 
 (The reason we have to generate `AnimatedDestinationStyle` is that we want to expose `Destination` which also needs to be generated to be sealed with the generated Destinations on your app's module.)
 
-
+Notice the `AnimatedVisibilityScope` receiver. This scope is available to all "non dialog" and "non bottom sheet" Composables in the nav graph once you have the Accompanist Navigation-Animation dependency.
 `Destinations.NavHost` and `Destinations.Scaffold` will contain a new parameter to define the default animations. This will make it so that all destinations with no specified style, will actually enter and exit as defined in that parameter. 
 
 ```kotlin
