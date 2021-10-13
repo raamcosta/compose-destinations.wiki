@@ -107,6 +107,6 @@ If you want some screens to be part of a different nested navigation graph, you 
 @Composable
 fun SettingsScreen() { /*...*/ }
 ```
-All annotated Composables with the same "navGraph" argument will then belong to this navigation graph. You can access its properties with `Destinations.NavGraphs.settings` (following the above example). You can navigate to the graph itself with `destinationsNavigator.navigate(Destinations.NavGraphs.settings)`. 
+All annotated Composables with the same "navGraph" argument will then belong to this navigation graph. You can access its properties with `Destinations.NavGraphs.[yourNavGraphName]`. You can navigate to the graph itself with `destinationsNavigator.navigate(Destinations.NavGraphs.[yourNavGraphName])`. 
 
 Each navigation graph needs one and only one start destination. A compile check is in place to enforce this. You can define that with the "start" argument (as seen in the above example).
