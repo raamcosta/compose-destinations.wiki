@@ -15,7 +15,7 @@ fun ProfileScreen(
 ```
 
 Only arguments of type `String`, `Boolean`, `Int`, `Float`, `Long` will be considered navigation arguments. <br/>
-Besides these types, Compose Destinations is able to provide `NavController`, `DestinationsNavigator`, `NavBackStackEntry` and `ScaffoldState` to your annotated Composables.
+Besides these types, Compose Destinations is able to provide `NavController` (or `NavHostController`), `DestinationsNavigator`, `NavBackStackEntry` and `ScaffoldState` to your annotated Composables.
 
 If some of the arguments are not mandatory, i.e they may not be sent when navigating to this screen, you can mark them as nullable or define default values for them.
 
