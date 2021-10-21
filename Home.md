@@ -92,15 +92,15 @@ fun UserScreen(
     id: Int = getDefaultUserId() //not valid because Int is a navigation argument type so we need to resolve the default value in the generated classes
 )
 
-//As a temporary workaround, you could define the argument as nullable (or lets say -1)
+//As a temporary workaround, you could define the argument as -1
 @Destination(route = "user")
 @Composable
 fun UserScreen(
   navigator: DestinationsNavigator,
-  id: Int? = null
+  id: Int = -1
 ) {
   //then here do:
-  val actualId = id ?: getDefaultUserId()
+  val actualId = if (id == -1) getDefaultUserId() else id
 }
 ```
 We'll be looking for ways to improve this.
