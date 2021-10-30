@@ -15,7 +15,7 @@ If you feel that some area is not explicit enough or if you find a bug, please o
 	- start destination
 	- rememberDestinationsNavController
 
-- Destination arguments
+- [Destination arguments](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments)
 	- Nav arg types
 		- delegate
 		- argsFrom NavBackStackEntry
@@ -25,7 +25,7 @@ If you feel that some area is not explicit enough or if you find a bug, please o
 	- DestinationsNavigator
 	- DependenciesContainerBuilder
 
-- Navigating
+- [Navigating](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
 	- withArgs safe route builder
 	- DestinationsNavigator vs NavController (navigateTo extension)
 
