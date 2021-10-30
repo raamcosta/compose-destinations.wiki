@@ -18,8 +18,8 @@ If you feel that some area is not explicit enough or if you find an issue, pleas
 - Destination arguments
 	- Nav arg types
 		- delegate
-	            - argsFrom NavBackStackEntry
-		    - argsFrom SavedStateHandle
+		- argsFrom NavBackStackEntry
+		- argsFrom SavedStateHandle
 	- NavController
 	- NavBackStackEntry
 	- DestinationsNavigator
