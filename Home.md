@@ -18,6 +18,8 @@ If you feel that some area is not explicit enough or if you find an issue, pleas
 - Destination arguments
 	- Nav arg types
 		- delegate
+	            - argsFrom NavBackStackEntry
+		    - argsFrom SavedStateHandle
 	- NavController
 	- NavBackStackEntry
 	- DestinationsNavigator
@@ -25,9 +27,6 @@ If you feel that some area is not explicit enough or if you find an issue, pleas
 
 - Navigating
 	- withArgs safe route builder
-	- argsFrom
-		- NavBackStackEntry
-		- SavedStateHandle
 	- DestinationsNavigator vs NavController (navigateTo extension)
 
 - NavGraphs
