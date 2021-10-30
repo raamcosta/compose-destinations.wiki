@@ -25,7 +25,7 @@ If you dig around official Compose Samples, you will see this pattern of checkin
 navigator.navigate(ProfileScreenDestination.withArgs(id = 1), onlyIfResumed = false)
 ```
 
-### (Nested) Navigation Graphs
+**Nested Navigation Graphs**
 
 By default, all annotated Composables will belong to the "root" navigation graph. `Destinations` object contains the instance of this root `NavGraph`. Here is what this class looks like:
 
