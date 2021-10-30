@@ -56,6 +56,7 @@ fun ColumnScope.SomeBottomSheetScreen() { /*...*/ }
 ```
 
 Notice the `ColumnScope` receiver. This is optional if you're using the bottom sheet style and the reason is that the bottom sheet is internally placed inside a Column, so you can potentially do things that are only possible within that type of scope without needing another Column.
+
 Just as if you were working with Accompanist Material directly, you will need to wrap your top-most Composable with a `ModalBottomSheetLayout`. 
 
 ```kotlin
@@ -66,8 +67,8 @@ navController.navigatorProvider += bottomSheetNavigator
 
 ModalBottomSheetLayout(
     bottomSheetNavigator = bottomSheetNavigator,
+    //other configuration for you bottom sheet screens, like:
     sheetShape = RoundedCornerShape(16.dp),
-    //other configuration for you bottom sheet screens
 ) {
     DestinationsNavHost(
         navController = navController,
