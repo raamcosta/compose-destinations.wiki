@@ -2,7 +2,7 @@
 
 Welcome to our wikis. Here you can find complete information and examples of how to use the library in the best way for your case.
 
-If you feel that some area is not explicit enough or if you find an issue, please open an issue.
+If you feel that some area is not explicit enough or if you find a bug, please open an issue.
 
 - Destinations
 	- annotation (route, start, briefly others)
