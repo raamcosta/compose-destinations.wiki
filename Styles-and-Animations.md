@@ -17,12 +17,12 @@ fun SomeScreen() { /*...*/ }
 ```
 The class has to be a subclass of the `sealed interface DestinationStyle`.
 
-### Default Style
+## Default Style
 
 As you probably have guessed, this is the style that's going to be applied to all Destinations that don't explicitly use another style.
 This usually means that no animation and no other special style is used when navigating to it, but, if you're using Accompanist Navigation-Animation dependency, you will be able to change this default to actually have a custom animation.
 
-### Dialog Style
+## Dialog Style
 
 This style will make your Composable be displayed as a dialog above the previous screen. <br/>
 `DestinationStyle.Dialog` is also an interface with a `DialogProperties` field. This enables you to create specific configurations of Dialogs subclassing it with an `object`. Then you can pass that object's class to the style argument, for example:
@@ -44,7 +44,7 @@ fun SomeDialogScreen() { /*...*/ }
 
 If you declare the style as `style = DestinationStyle.Dialog::class`, then the default `DialogProperties` will be used.
 
-### BottomSheet Style
+## BottomSheet Style
 
 This style requires you to add [Accompanist Material](https://github.com/google/accompanist/tree/main/navigation-material) Dependency to your app's gradle file. There is a compile-time check that will throw an error if you don't.
 There is currently no support to change parameters for each destination, so the `DestinationStyle.BottomSheet` is a simple object that you can't subclass. Here is how to apply it:
@@ -77,7 +77,7 @@ ModalBottomSheetLayout(
 }
 ```
 
-### Animated Style
+## Animated Style
 
 The animated style enables you to define custom animations for your screen transitions. It requires the [Accompanist Navigation-Animation](https://github.com/google/accompanist/tree/main/navigation-animation) dependency. With this, you can then subclass the generated `AnimatedDestinationStyle` interface with an object class and define the enter and exit transitions with normal animation APIs.
 
