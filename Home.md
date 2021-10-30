@@ -10,7 +10,7 @@ If you feel that some area is not explicit enough or if you find an issue, pleas
 	- Sealed Destination
 	- NavBackStackEntry to Destination extension function
 
-- DestinationsNavHost
+- [DestinationsNavHost](https://github.com/raamcosta/compose-destinations/wiki/DestinationsNavHost)
 	- navGraph
 	- start destination
 	- rememberDestinationsNavController
