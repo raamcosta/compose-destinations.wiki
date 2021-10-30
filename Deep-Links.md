@@ -1,3 +1,5 @@
+Deep links to screen Composables are supported with Compose Destinations.
+
 You can define deep links to a destination like this:
 
 ```kotlin
@@ -33,3 +35,5 @@ fun UserScreen(
   id: Int
 )
 ```
+
+Besides `uriPattern`, `DeepLink` class has other ways of defining it like `action` and `mimetype`. You can read more in [official documentation](https://developer.android.com/jetpack/compose/navigation#deeplinks).
