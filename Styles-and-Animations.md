@@ -47,7 +47,7 @@ If you declare the style as `style = DestinationStyle.Dialog::class`, then the d
 ## BottomSheet Style
 
 This style requires you to add [Accompanist Material](https://github.com/google/accompanist/tree/main/navigation-material) Dependency to your app's gradle file. There is a compile-time check that will throw an error if you don't.
-There is currently no support to change parameters for each destination, so the `DestinationStyle.BottomSheet` is a simple object that you can't subclass. Here is how to apply it:
+The `DestinationStyle.BottomSheet` is a simple object that you can use to set this style.
 
 ```kotlin
 @Destination(style = DestinationStyle.BottomSheet::class)
