@@ -81,14 +81,14 @@ You can use the second one to get the arguments in the ViewModel from the `Saved
 
 Besides things that the previous screen can send to the next one, destination Composables can also make use of certain components usually
 passed in from the NavHost call level (even when using vanilla Compose Navigation).
-Compose Destinations support some of these out of the box:
+Compose Destinations supports some of these out of the box:
 
 - NavController (or NavHostController) - If part of the Composable function parameters, Compose Destinations will pass in the `NavController` used in the `DestinationsNavHost`.
 
-- DestinationsNavigator - This is an interface wrapper around `NavController` useful for inverting the dependency in the `NavController`. This enables your Composable to be previewable and testable since you can just pass an empty implementation (one use available out of the box `EmptyDestinationsNavigator`. Read more in the [navigation section](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
+- DestinationsNavigator - This is an interface wrapper around `NavController` useful for inverting the dependency in the `NavController`. This enables your Composable to be previewable and testable since you can just pass an empty implementation (one use available out of the box `EmptyDestinationsNavigator`). Read more in the [navigation section](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
 
 - `NavBackStackEntry` - the back stack entry correspondent to the destination composable. You should avoid depending on this directly.
-x
+
 Besides these, you can also contribute to a dependency container that is made available to your screen Composables, via the `dependenciesContainerBuilder` parameter of the `DestinationsNavHost` call. This way, whatever your case is, you can be sure that you can pass everything you need down to your screen Composables.
 
 In the sample app, we use this to pass an interface wrapper of `DrawerState` with two methods `open` and `close`. Like with `DestinationsNavigator`, using an interface keeps your Composable testable and previewable, but you can choose to use `ScaffoldState` or `DrawerState` directly. Here is how it works:
@@ -115,7 +115,7 @@ The `dependenciesContainerBuilder` lambda has a receiver `DependenciesContainerB
 
 > You can use `navDestination` extension property to get the `Destination` which the `NavBackStackEntry` corresponds to. 
 
-Each dependency is mapped to its class and that is the class that your Composable can depend on. The class type is reified in the dependency function, but you can explicitly choose one of its superclasses as we did in the above example for `DrawerController` (vs `DrawerControllerImpl`). So for example, with the above code, the `ProfileScreen` Composable can now be:
+Each dependency is linked with its class and that is the class that your Composable can depend on. The class type is reified in the dependency function, but you can explicitly choose one of its superclasses as we did in the above example for `DrawerController` (vs `DrawerControllerImpl`). So for example, with the above code, the `ProfileScreen` Composable can now be:
 
 ```kotlin
 @Destination
@@ -157,19 +157,19 @@ fun ProfileScreen(
 
 With normal Compose Navitation, you usually pass lambdas for each "ui event" and a specific class for the "ui state". In my opinion, this approach:
 
-- Is less verbose at the Composable level. Even thoguh it can be *slightly* more verbose at the ViewModel level, the verbosity is wellcome (see my last point). Besides, with this, you don't even need the typical boilerplate:
+- Is less verbose at the Composable level. Even though it can be *slightly* more verbose at the ViewModel level, the verbosity is wellcome (see my last point). Besides, with this, you don't even need the typical boilerplate:
 
 SomeViewModel.kt
 ```kotlin
 private val _someState = MutableStateHolder("whatever")
-val someState: NonMutableStateHolder = _someState
+val someState: ImmutableStateHolder = _someState
 ```
 Since the UI will not be dealing with the ViewModel direcly, you can just:
 
 ```kotlin
-override val someState: MutableStateHolder("whatever") // overriding 'someState' from UiState interface where it is declared in its "non mutable" form
+override val someState: MutableStateHolder("whatever") // overriding 'someState' from UiState interface where it is declared in its immutable form
 ```
 
 - Is less tied to any specific class (regarding the state class)
 - Is just as testable and previewable
-- There is a very clear contract in the ViewModel. You have this interface for both events coming from the UI and State that goes _to_ it.
+- There is a very clear contract in the ViewModel. You can open these interfaces where you can clearly see both events coming from the UI and the state going _to_ it.
