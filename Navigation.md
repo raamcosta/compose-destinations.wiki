@@ -27,7 +27,7 @@ navigator.navigate(ProfileScreenDestination(id = 1), onlyIfResumed = false)
 
 ## Nested Navigation Graphs
 
-By default, all annotated Composables will belong to the "root" navigation graph. `Destinations` object contains the instance of this root `NavGraph`. Here is what this class looks like:
+By default, all annotated Composables will belong to the "root" navigation graph. `NavGraphs` object contains the instance of this root `NavGraph`. Here is what this class looks like:
 
 ```kotlin
 data class NavGraph(
