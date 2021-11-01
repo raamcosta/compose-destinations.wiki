@@ -38,7 +38,7 @@ data class NavGraph(
 ): NavGraphSpec
 ```
 
-You can access this instance and all its properties with `Destinations.NavGraphs.root`.
+You can access this instance and all its properties with `NavGraphs.root`.
 
 If you want some screens to be part of a different nested navigation graph, you can use the `navGraph` argument of `@Destination` annotation:
 
@@ -50,6 +50,6 @@ If you want some screens to be part of a different nested navigation graph, you 
 @Composable
 fun SettingsScreen() { /*...*/ }
 ```
-All annotated Composables with the same "navGraph" argument will then belong to this navigation graph. You can access its properties with `Destinations.NavGraphs.[yourNavGraphName]`. You can navigate to the graph itself with `destinationsNavigator.navigate(Destinations.NavGraphs.[yourNavGraphName])`. 
+All annotated Composables with the same "navGraph" argument will then belong to this navigation graph. You can access its properties with `NavGraphs.[yourNavGraphName]`. You can navigate to the graph itself with `destinationsNavigator.navigate(NavGraphs.[yourNavGraphName])`. 
 
 Each navigation graph needs one and only one start destination. A compile check is in place to enforce this. You can define that with the "start" argument (as seen in the above example).
