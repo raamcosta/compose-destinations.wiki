@@ -8,8 +8,8 @@ navigator.navigate(GreetingScreenDestination)
 Or if the destination has navigation arguments:
 
 ```kotlin
-//all arguments will be available in the withArgs function, including the default values
-navigator.navigate(ProfileScreenDestination.withArgs(id = 1))
+//all arguments will be available in the invoke function, including the default values
+navigator.navigate(ProfileScreenDestination(id = 1))
 ```
 
 It is good practice to not depend directly on `NavController` on your Composeables. You can opt to use `DestinationsNavigator` instead, which is an interface wrapper of `NavController`. Making use of this dependency inversion principle allows you to easily pass an empty implementation (one is available already `EmptyDestinationsNavigator`) for previews or testing.
@@ -22,7 +22,7 @@ It is good practice to not depend directly on `NavController` on your Composeabl
 If you dig around official Compose Samples, you will see this pattern of checking the state of the current `NavBackStackEntry` and only navigating if it is `RESUMED`. By default, `DestinationsNavigator` will avoid duplicate navigation calls by using this same pattern under the hood. If for any reason, you do want to allow the user to navigate multiple times (adding the Composable to the stack multiple times), you can pass the appropriate boolean to the `navigate` call:
 
 ```kotlin
-navigator.navigate(ProfileScreenDestination.withArgs(id = 1), onlyIfResumed = false)
+navigator.navigate(ProfileScreenDestination(id = 1), onlyIfResumed = false)
 ```
 
 ## Nested Navigation Graphs
