@@ -14,7 +14,7 @@ However, you can opt to override some defaults:
 
 - `startDestination: Destination`: used to override the start destination set by `@Destination` start parameter at runtime. If you have some condition upon which you want to start on some other screen, then pass it explicitly with this parameter.
 
-- `dependenciesContainerBuilder: @Composable DependenciesContainerBuilder.(NavBackStackEntry) -> Unit`: this is a builder type lambda that lets you add specific dependencies to all or specific Destinations of your navigation graph. More about it on [Destination arguments](TODO).
+- `dependenciesContainerBuilder: @Composable DependenciesContainerBuilder.(NavBackStackEntry) -> Unit`: this is a builder type lambda that lets you add specific dependencies to all or specific Destinations of your navigation graph. More about it on [Destination arguments](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#non-navigation-parameters).
 
 - `navController: NavHostController`: If you need to get a hold of the `NavController`, you can use `rememberDestinationsNavController` and pass the result to `DestinationsNavHost`. 
 This is a convenience method that calls `rememberAnimatedNavController` if you're using Accompanist Navigation-Animation and the normal `rememberNavController` if you are not.
