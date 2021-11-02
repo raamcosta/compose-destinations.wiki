@@ -47,46 +47,37 @@ Each annotated Composable will generate a `Destination` object. These objects wi
 Here is an example:
 
 ```kotlin
-@OptIn(ExperimentalAnimationApi::class)
 object ProfileScreenDestination : Destination {
          
     operator fun invoke(
-        id: Long = DEFAULT_ID,
-        groupName: String? = DEFAULT_GROUP,
+        arg1: Long = DEFAULT_ID,
+        arg2: String = DEFAULT_GROUP,
     ): Routed {
-        var route = route
-        if (groupName != null) {
-            route = route.replace("{groupName}", groupName)
-        }
+        //...
         
         return object : Routed {
-            override val route = route
-                .replace("{id}", id.toString())
-
+            override val route = //...
         }
     }
     
-    override val route = "profile_screen?id={id}?groupName={groupName}"
+    override val route: String = //...
     
     override val arguments get() = listOf(
         navArgument("id") {
-            type = NavType.LongType
-            defaultValue = DEFAULT_ID
+            //...
         },
         navArgument("groupName") {
-            type = NavType.StringType
-            nullable = true
-            defaultValue = DEFAULT_GROUP
+            //...
         }
     )
 
     override val deepLinks get() = listOf(
         navDeepLink {
-            uriPattern = "https://destinationssample.com/profile_screen?id={id}?groupName={groupName}"
+            //...
         }
     )
 
-    override val style = ProfileTransitions
+    override val style = //...
 
     @Composable
     override fun Content(
@@ -94,26 +85,15 @@ object ProfileScreenDestination : Destination {
         navBackStackEntry: NavBackStackEntry,
         dependenciesContainerBuilder: @Composable DependenciesContainerBuilder.() -> Unit
     ) {
-        val container = DestinationDependenciesContainer().apply { dependenciesContainerBuilder() }
-        val animatedVisibilityScope = container.get<AnimatedVisibilityScope>()
-        animatedVisibilityScope.ProfileScreen(
-            uiState = container.get<ProfileUiState>(), 
-            uiEvents = container.get<ProfileUiEvents>()
-        )
+        //...
     }
                     
     fun argsFrom(navBackStackEntry: NavBackStackEntry): ProfileScreenNavArgs {
-        return ProfileScreenNavArgs(
-            id = navBackStackEntry.arguments?.getLong("id") ?: DEFAULT_ID,
-            groupName = navBackStackEntry.arguments?.getString("groupName") ?: DEFAULT_GROUP,
-        )
+        //...
     }
                 
     fun argsFrom(savedStateHandle: SavedStateHandle): ProfileScreenNavArgs {
-        return ProfileScreenNavArgs(
-            id = savedStateHandle.get<Long>("id") ?: DEFAULT_ID,
-            groupName = savedStateHandle.get<String>("groupName") ?: DEFAULT_GROUP,
-        )
+        //...
     }
 }
 ```
