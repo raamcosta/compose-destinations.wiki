@@ -1,6 +1,9 @@
 The first step when using Compose Destinations is to mark the Composables you want to navigate to as "Destinations".
 This will trigger the annotation processor to generate a `Destination` object with all needed information to include the Composable in the navigation graph.
 
+- [Annotation](destination-annotation)
+- [Generated object](Generated-Destination-object)
+
 ## Destination annotation
 
 To mark a Composable as a destination, you can use the `@Destination` annotation:
