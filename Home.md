@@ -4,7 +4,7 @@ Welcome to our wikis. Here you can find complete information and examples of how
 
 If you feel that some area is not explicit enough or if you find a bug, please open an issue.
 
-- Destinations
+- [Destinations](https://github.com/raamcosta/compose-destinations/wiki/Defining-Destinations)
 	- annotation (route, start, briefly others)
 	- Generated Destination object
 	- Sealed Destination
@@ -29,7 +29,7 @@ If you feel that some area is not explicit enough or if you find a bug, please o
 	- withArgs safe route builder
 	- DestinationsNavigator vs NavController (navigateTo extension)
 
-- NavGraphs
+- [NavGraphs](https://github.com/raamcosta/compose-destinations/wiki/Navigation#nested-navigation-graphs)
 	- Object with all of them
 	- Root
 	- Nested
