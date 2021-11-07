@@ -79,13 +79,13 @@ ModalBottomSheetLayout(
 
 ## Animated Style
 
-The animated style enables you to define custom animations for your screen transitions. It requires the [Accompanist Navigation-Animation](https://github.com/google/accompanist/tree/main/navigation-animation) dependency. With this, you can then subclass the generated `AnimatedDestinationStyle` interface with an object class and define the enter and exit transitions with normal animation APIs.
+The animated style enables you to define custom animations for your screen transitions. It requires the [Accompanist Navigation-Animation](https://github.com/google/accompanist/tree/main/navigation-animation) dependency. With this, you can then subclass `DestinationStyle.Animated` interface with an object class and define the enter and exit transitions with normal animation APIs.
 
 ```kotlin
 @OptIn(ExperimentalAnimationApi::class)
-object ProfileTransitions : AnimatedDestinationStyle {
+object ProfileTransitions : DestinationStyle.Animated {
 
-    override fun AnimatedContentScope<String>.enterTransition(
+    override fun AnimatedContentScope<NavBackStackEntry>.enterTransition(): EnterTransition? {
     //...
 ```
 <details>
@@ -93,12 +93,9 @@ object ProfileTransitions : AnimatedDestinationStyle {
 
 ```kotlin
     //...
-        initial: Destination?,
-        target: Destination?
-    ): EnterTransition? {
 
-        return when (initial) {
-            GreetingDestination ->
+        return when (initialState.navDestination) {
+            GreetingScreenDestination ->
                 slideInHorizontally(
                     initialOffsetX = { 1000 },
                     animationSpec = tween(700)
@@ -107,12 +104,10 @@ object ProfileTransitions : AnimatedDestinationStyle {
         }
     }
 
-    override fun AnimatedContentScope<String>.exitTransition(
-        initial: Destination?,
-        target: Destination?
-    ): ExitTransition? {
-        when (target) {
-            GreetingDestination ->
+    override fun AnimatedContentScope<NavBackStackEntry>.exitTransition(): ExitTransition? {
+
+        return when (targetState.navDestination) {
+            GreetingScreenDestination ->
                 slideOutHorizontally(
                     targetOffsetX = { -1000 },
                     animationSpec = tween(700)
@@ -121,13 +116,10 @@ object ProfileTransitions : AnimatedDestinationStyle {
         }
     }
 
-    override fun AnimatedContentScope<String>.popEnterTransition(
-        initial: Destination?,
-        target: Destination?
-    ): EnterTransition? {
+    override fun AnimatedContentScope<NavBackStackEntry>.popEnterTransition(): EnterTransition? {
 
-        return when (initial) {
-            GreetingDestination ->
+        return when (initialState.navDestination) {
+            GreetingScreenDestination ->
                 slideInHorizontally(
                     initialOffsetX = { -1000 },
                     animationSpec = tween(700)
@@ -136,13 +128,10 @@ object ProfileTransitions : AnimatedDestinationStyle {
         }
     }
 
-    override fun AnimatedContentScope<String>.popExitTransition(
-        initial: Destination?,
-        target: Destination?
-    ): ExitTransition? {
+    override fun AnimatedContentScope<NavBackStackEntry>.popExitTransition(): ExitTransition? {
 
-        return when (target) {
-            GreetingDestination ->
+        return when (targetState.navDestination) {
+            GreetingScreenDestination ->
                 slideOutHorizontally(
                     targetOffsetX = { 1000 },
                     animationSpec = tween(700)
@@ -159,8 +148,6 @@ object ProfileTransitions : AnimatedDestinationStyle {
 @Composable
 fun AnimatedVisibilityScope.ProfileScreen() { /*...*/ }
 ```
-
-(The reason we have to generate `AnimatedDestinationStyle` is that we want to expose `Destination` which also needs to be generated to be sealed with the generated Destinations on your app's module.)
 
 Notice the `AnimatedVisibilityScope` receiver. This scope is available to all "non dialog" and "non bottom sheet" Composables in the nav graph once you have the Accompanist Navigation-Animation dependency.
 `DestinationsNavHost` will contain a new parameter to define the default animations. This will make it so that all destinations with no specified style, will actually enter and exit as defined in that parameter. 
