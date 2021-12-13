@@ -13,14 +13,15 @@ To declare navigation arguments you can just add them to the Composable function
 @Destination
 @Composable
 fun ProfileScreen(
-    id: Int // <- this will be a navigation argument!
+    id: Int // <- this will be a mandatory navigation argument!
 )
 ```
 
-Only arguments of type `String`, `Boolean`, `Int`, `Float`, `Long` will be considered navigation arguments. <br/>
+Only arguments of type `String`, `Boolean`, `Int`, `Float`, `Long`, `Parcelable`, `Serializable` and `Enums` will be considered navigation arguments. <br/>
 If some of the arguments are not mandatory, i.e they may not be sent when navigating to this screen, you can mark them as nullable or define default values for them.
 
-> Note that only String navigation arguments can be nullable when using Compose Navigation (which we also use internally, so we inherit this limitation)
+> Note that only `String` navigation arguments can be nullable when using Compose Navigation (which we also use internally, so we inherit this limitation)
+> `Parcelable`, `Serializable` and `Enums` can also be nullable since they use String type internally.
 
 ```kotlin
 @Destination
@@ -31,7 +32,7 @@ fun ProfileScreen(
 )
 ```
 
-Navigation arguments' default values must be resolvable from the generated `Destination` class, so you cannot use private symbols as default values for navigation arguments. 
+Navigation arguments' default values must be resolvable from the generated `Destination` class, so you cannot use private values as default for navigation arguments. 
 
 > We implemented the default value feature "by hand", there is nothing in KSP at the moment that has this out of the box. Unit tests were added to make sure this works as expected, but please report an issue if you find a use case where it doesn't meet what's described here.
 
@@ -63,14 +64,14 @@ fun ProfileScreen(
 
 Note that we can also still receive the arguments in the Composable declaring them via the delegate class, but you cannot define any other argument of navigation type (you should not need to anyway). A compile-time check is in place to make sure this is respected.
 
-When using this feature, you'll notice that the generated Destination will have two additional methods:
+When using this feature, you'll notice that the generated Destination's `argsFrom` methods will will return the delegate navigation arguments class:
 
 ```kotlin
-fun argsFrom(navBackStackEntry: NavBackStackEntry): ProfileScreenNavArgs {
+override fun argsFrom(navBackStackEntry: NavBackStackEntry): ProfileScreenNavArgs {
     //...
 }
 
-fun argsFrom(savedStateHandle: SavedStateHandle): ProfileScreenNavArgs {
+override fun argsFrom(savedStateHandle: SavedStateHandle): ProfileScreenNavArgs {
     //...
 }
 ```
@@ -79,97 +80,36 @@ You can use the second one to get the arguments in the ViewModel from the `Saved
 
 ## Non-navigation parameters
 
-Besides things that the previous screen can send to the next one, destination Composables can also make use of certain components usually
-passed in from the NavHost call level (even when using vanilla Compose Navigation).
+Besides things that the previous screen can pass to the next one, Composable destinations can also make use of certain components usually passed in from the NavHost call level (even when using vanilla Compose Navigation).
 Compose Destinations supports some of these out of the box:
 
 - NavController (or NavHostController) - If part of the Composable function parameters, Compose Destinations will pass in the `NavController` used in the `DestinationsNavHost`.
 
-- DestinationsNavigator - This is an interface wrapper around `NavController` useful for inverting the dependency in the `NavController`. This enables your Composable to be previewable and testable since you can just pass an empty implementation (one use available out of the box `EmptyDestinationsNavigator`). Read more in the [navigation section](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
+- DestinationsNavigator - This is an interface wrapper around `NavController` useful for inverting the dependency in the `NavController`. This enables your Composable to be testable and previewable since you can just pass an empty implementation (one use available out of the box `EmptyDestinationsNavigator`). Read more in the [navigation section](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
 
 - `NavBackStackEntry` - the back stack entry correspondent to the destination composable. You should avoid depending on this directly.
 
-Besides these, you can also contribute to a dependency container that is made available to your screen Composables, via the `dependenciesContainerBuilder` parameter of the `DestinationsNavHost` call. This way, whatever your case is, you can be sure that you can pass everything you need down to your screen Composables.
+Even though most screen Composables will only need their navigation arguments and some of the components mentioned above, if you have a scenario where you need to pass something else, you can manually call screen Composables.
 
-In the sample app, we use this to pass an interface wrapper of `DrawerState` with two methods `open` and `close`. Like with `DestinationsNavigator`, using an interface keeps your Composable testable and previewable, but you can choose to use `ScaffoldState` or `DrawerState` directly. Here is how it works:
+The `DestinationsNavHost` call has a `manualComposableCallsBuilder` which can be used to manually call some `Destination` Composables:
 
 ```kotlin
-val drawerController = remember(scaffoldState) { DrawerControllerImpl(scaffoldState.drawerState) } //example of a component you want to pass down
+val scaffoldState = rememberScaffoldState() //just as an example of something you might want to send to some destinations
 
 DestinationsNavHost(
-    //...
-    dependenciesContainerBuilder = { navBackStackEntry ->
-        // dependency that will be available to all compose destinations
-        dependency<DrawerController>(drawerController)
-
-        if (navBackStackEntry.navDestination is ProfileScreenDestination) {
-            // dependency available in 'ProfileScreen' Destination
-            val vm = hiltViewModel<ProfileScreenViewModel>()
-            dependency(vm)
-        }
-    }
-)
-```
-
-The `dependenciesContainerBuilder` lambda has a receiver `DependenciesContainerBuilder` which has the `dependency` method. You can call it to add an instance to the container that will be used by the destination correspondent to `navBackStackEntry`. 
-
-> You can use `navDestination` extension property to get the `Destination` which the `NavBackStackEntry` corresponds to. 
-
-Each dependency is linked with its class and that is the class that your Composable can depend on. The class type is reified in the dependency function, but you can explicitly choose one of its superclasses as we did in the above example for `DrawerController` (vs `DrawerControllerImpl`). So for example, with the above code, the `ProfileScreen` Composable can now be:
-
-```kotlin
-@Destination
-@Composable
-fun ProfileScreen(
-    drawerController: DrawerController,
-    viewModel: ProfileScreenViewModel
-) { /*...*/ }
-``` 
-
-### Opinionated approach about ViewModels
-
-As you might have noticed, we can even use this builder lambda to prepare a ViewModel for each destination, since the lambda is a `@Composable`. If you do that, it's good practice to have your ViewModel implement some sort of `UiEvents` and `UiState` interface.
-This way we can replace the ViewModel code above with this:
-
-```kotlin
-        if (navBackStackEntry.navDestination is ProfileScreenDestination) {
-            // dependency available in 'ProfileScreen' Destination
-            val vm = hiltViewModel<ProfileScreenViewModel>()
-            dependency<ProfileUiEvents>(vm)
-            dependency<ProfileUiState>(vm)
-        }
-```
-
-And then the `ProfileScreen` Composable can be:
-
-```kotlin
-@Destination
-@Composable
-fun ProfileScreen(
-    uiState: ProfileUiState,
-    uiEvents: ProfileUiEvents
+    navGraph = NavGraphs.root
 ) {
-    Button(onClick = { uiEvents.onButtonCliked() } )
-    //...
-    Text(text = uiState.someTextState)
+    composable(ProfileScreenDestination) { args, navBackStackEntry ->
+        ProfileScreen(
+            id = args.id,
+            groupName = args.groupName,
+            scaffoldState = scaffoldState
+        )
+    }
 }
 ```
 
-With normal Compose Navitation, you usually pass lambdas for each "ui event" and a specific class for the "ui state". In my opinion, this approach:
+Notice you don't need to manually call all destinations. The `NavHost` will be filled with all destinations and nested navigation graphs of `NavGraphs.root`. This feature makes sure you have all control you need in some less common cases.
+When some destination gets navigated to, if you are manually calling it here in the `DestinationsNavHost` then the library will call your composable function with the navigation arguments (if the destination has navigation arguments). If you are not, the library will call your annotated Composable instead.
 
-- Is less verbose at the Composable level. Even though it can be *slightly* more verbose at the ViewModel level, the verbosity is wellcome (see my last point). Besides, with this, you don't even need the typical boilerplate:
-
-SomeViewModel.kt
-```kotlin
-private val _someState = MutableStateHolder("whatever")
-val someState: ImmutableStateHolder = _someState
-```
-Since the UI will not be dealing with the ViewModel direcly, you can just:
-
-```kotlin
-override val someState: MutableStateHolder("whatever") // overriding 'someState' from UiState interface where it is declared in its immutable form
-```
-
-- Is less tied to any specific class (regarding the state class)
-- Is just as testable and previewable
-- There is a very clear contract in the ViewModel. You can open these interfaces where you can clearly see both events coming from the UI and the state going _to_ it.
+If you're using animations, you might want to use `animatedComposable` or `bottomSheetComposable` if you need the `AnimatedVisibilityScope` or the `ColumnScope` receivers respectively. These scopes are given by the respective Accompanist library. If you don't need them, you can still use `composable` function like in the example above.

@@ -6,7 +6,7 @@ This will trigger the annotation processor to generate a `Destination` object wi
 
 ## Destination annotation
 
-To mark a Composable as a destination, you can use the `@Destination` annotation:
+To mark a Composable as a destination, use the `@Destination` annotation:
 
 ```kotlin
 @Destination
@@ -22,10 +22,13 @@ There are a lot of ways to configure this destination.
 Lets start with an example where all those are used:
 
 ```kotlin
+const val PROFILE_SCREEN_ROUTE = "profile/main"
+const val PROFILE_NAV_GRAPH = "profile"
+
 @Destination(
-    route = "profile/main",
+    route = PROFILE_SCREEN_ROUTE,
     start = true,
-    navGraph = "profile",
+    navGraph = PROFILE_NAV_GRAPH,
     navArgsDelegate = ProfileScreenNavArgs::class,
     deepLinks = [DeepLink(uriPattern = "https://destinationssample.com/$FULL_ROUTE_PLACEHOLDER")],
     style = ProfileScreenTransitions::class
@@ -34,6 +37,11 @@ Lets start with an example where all those are used:
 fun ProfileScreen() {
     //...
 }
+
+data class ProfileScreenNavArgs(
+    val arg1: Long,
+    val arg2: String
+)
 ```
 
 * `route` - This is a way to override the default route for this destination (which would be "profile_screen" in this case)
@@ -42,7 +50,7 @@ Each navigation graph needs one and only one start destination. A compile-time c
 * `navGraph` - By default it will be "root". All destinations that do not specify other with this argument, will belong to the "root" navigation graph. In the case of the example, the destination would belong to the "profile" navigation graph which will be nested in the "root" one. All other destinations with the same `navGraph` argument would also belong to it. You can read more about nested navigation graphs [here](https://github.com/raamcosta/compose-destinations/wiki/Navigation#nested-navigation-graphs).
 * `navArgsDelegate` - a way to delegate the navigation arguments to some other data class. Read more [here](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#navigation-arguments-class-delegate)
 * `deepLinks` - define deep links to this destination. Read more [here](https://github.com/raamcosta/compose-destinations/wiki/Deep-Links)
-* `style` - class that defines the style the destination is shown in. Read more [here](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations)
+* `style` - class that defines the style the destination is shown in or is animated when entering or leaving the screen. Read more [here](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations)
 
 ## Generated Destination object
 
@@ -50,26 +58,22 @@ Each annotated Composable will generate a `Destination` object. These objects wi
 Here is an example:
 
 ```kotlin
-object ProfileScreenDestination : Destination {
+object ProfileScreenDestination : TypedDestination<ProfileScreenNavArgs> {
          
     operator fun invoke(
-        arg1: Long = DEFAULT_ID,
-        arg2: String = DEFAULT_GROUP,
+        arg1: Long,
+        arg2: String,
     ): Routed {
         //...
-        
-        return object : Routed {
-            override val route = //...
-        }
     }
     
     override val route: String = //...
     
     override val arguments get() = listOf(
-        navArgument("id") {
+        navArgument("arg1") {
             //...
         },
-        navArgument("groupName") {
+        navArgument("arg2") {
             //...
         }
     )
@@ -86,30 +90,32 @@ object ProfileScreenDestination : Destination {
     override fun Content(
         navController: NavHostController,
         navBackStackEntry: NavBackStackEntry,
-        dependenciesContainerBuilder: @Composable DependenciesContainerBuilder.() -> Unit
+        dependencyContainer: DestinationDependenciesContainer
     ) {
         //...
     }
                     
-    fun argsFrom(navBackStackEntry: NavBackStackEntry): ProfileScreenNavArgs {
+    override fun argsFrom(navBackStackEntry: NavBackStackEntry): ProfileScreenNavArgs {
         //...
     }
                 
-    fun argsFrom(savedStateHandle: SavedStateHandle): ProfileScreenNavArgs {
+    override fun argsFrom(savedStateHandle: SavedStateHandle): ProfileScreenNavArgs {
         //...
     }
 }
 ```
 
 You can invoke these `Destinations` to create a valid `Routed` object you can then pass to the navigators. Read more about navigation [here](https://github.com/raamcosta/compose-destinations/wiki/Navigation).
-Another reason to interact with `Destinations` is when using the `argsFrom` methods. These are only generated if `navArgsDelegate` is set in the annotation. Read about it [here](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#navigation-arguments-class-delegate)
+Another reason to interact with `Destinations` is when using the `argsFrom` methods which can be used to get the navigation arguments in the form of a `data class` from either a `NavBackStackEntry` or a `SavedStateHandle`.
 
-The other methods from `Destination` interface are needed to build the navigation graph when calling `DestinationsNavHost`, but usually, there are no reasons to call them in your code.
+If not using `navArgsDelegate` in the annotation, a generated class with name `NavArgs` will be nested in the `Destination`. Either way, the `argsFrom` method will return that data class containing your navigation arguments.
 
-You can get the `Destination` correspondent to a certain `NavBackStackEntry` with the `navDestination` extension property.
+The other fields/methods from `Destination` interface are used to build the navigation graph when calling `DestinationsNavHost`. Usually, there are no reasons to use them in your code.
 
-Besides, `Destination` is a sealed interface, which possibilities for your logic to make sure is applied to all subclasses.
-A nice use is to make some extension functions/properties, like this:
+You can get the `Destination` correspondent to a certain `NavBackStackEntry` with the `navDestination` extensions which can be found in `CoreExtensions.kt`.
+
+Besides, `Destination` is a sealed interface, which opens possibilities for your logic to make sure is applied to all of them.
+A nice example of using it is to make some extension functions/properties, like this:
 
 ```kotlin
 @get:StringRes

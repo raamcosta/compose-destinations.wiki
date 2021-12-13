@@ -37,3 +37,5 @@ fun UserScreen(
 ```
 
 Besides `uriPattern`, `DeepLink` class has other ways of defining it like `action` and `mimetype`. You can read more in [official documentation](https://developer.android.com/jetpack/compose/navigation#deeplinks).
+
+Note that your screens with deep links cannot declare mandatory Parcelable/Serializable navigation arguments, since there wouldn't be a way to pass them from outside the app. There is a compile-time check for this.
