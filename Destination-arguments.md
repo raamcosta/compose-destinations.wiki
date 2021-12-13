@@ -81,9 +81,9 @@ You can use the second one to get the arguments in the ViewModel from the `Saved
 Besides things that the previous screen can pass to the next one, Composable destinations can also make use of certain components usually passed in from the NavHost call level (even when using vanilla Compose Navigation).
 Compose Destinations supports some of these out of the box:
 
-- NavController (or NavHostController) - If part of the Composable function parameters, Compose Destinations will pass in the `NavController` used in the `DestinationsNavHost`.
+- `NavController` (or `NavHostController`) - If part of the Composable function parameters, Compose Destinations will pass in the `NavController` used in the `DestinationsNavHost`.
 
-- DestinationsNavigator - This is an interface wrapper around `NavController` useful for inverting the dependency in the `NavController`. This enables your Composable to be testable and previewable since you can just pass an empty implementation (one is available out of the box `EmptyDestinationsNavigator`). Read more in the [navigation section](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
+- `DestinationsNavigator` - This is an interface wrapper around `NavController` useful for inverting the dependency in the `NavController`. This enables your Composable to be testable and previewable since you can just pass an empty implementation (one is available out of the box `EmptyDestinationsNavigator`). Read more in the [navigation section](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
 
 - `NavBackStackEntry` - the back stack entry correspondent to the destination composable. You should avoid depending on this directly.
 
