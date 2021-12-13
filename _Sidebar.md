@@ -2,7 +2,7 @@
 * [Defining Destinations](https://github.com/raamcosta/compose-destinations/wiki/Defining-Destinations)
 * [Destination arguments](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments)
 * [Navigating](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
-* [NavHosts](https://github.com/raamcosta/compose-destinations/wiki/DestinationsNavHost)
+* [NavHosts](https://github.com/raamcosta/compose-destinations/wiki/NavHosts)
 * [Defining your Navigation Graphs](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs)
 * [Styles & Animations](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations)
 * [Deep Links](https://github.com/raamcosta/compose-destinations/wiki/Deep-Links)
