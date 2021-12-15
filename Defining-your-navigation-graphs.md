@@ -45,9 +45,9 @@ The above approach is simple and works for most apps that:
 If your app has needs that don't align with these restrictions or if you prefer to have more control, you can manually instantiate `NavGraph`s which (as shown above) is just a normal data class.
 If you do this, we recommend having a globally accessible object containing the `NavGraph`s since they don't contain any state and you can easily pass them to the `DestinationNavHost` calls, check if certain `Destination` belongs to some graph, get the `Destination` corresponding to a `NavBackStackEntry`, etc. 
 
-That said, you are free to organize them as you prefer. In a big app, it may be better to have multiple of them, for example. You can even instantiate this class just as you pass it to `DestinationsNavHost`!
+That said, you are free to organize them as you prefer. In a big app, it may be better to have multiple of these `NavGraph`s aggregator objects, for example. You can even instantiate this class just as you pass it to `DestinationsNavHost`!
 
-Also, it won't make sense for the library to be generating the `NavGraphs` object anymore. You should disable this with adding this into your module's `build.gradle`:
+Also, it won't make sense for the library to be generating the `NavGraphs` object anymore. You should disable it adding this into your module's `build.gradle`:
 
 ```gradle
 ksp {
