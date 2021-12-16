@@ -154,7 +154,7 @@ fun AnimatedVisibilityScope.ProfileScreen() { /*...*/ }
 
 Notice the `AnimatedVisibilityScope` receiver. This scope is available to all "non dialog" and "non bottom sheet" Composables in the nav graph once you're using the `animations-core` dependency instead of the normal `core`.
 
-## Animations setup
+### Animations setup
 
 If you want to use animations between screens or bottom sheet styled screens, you need to:
 1. Replace the normal `core` dependency with the `animations-core` (`io.github.raamcosta.compose-destinations:animations-core`) in your module's build.gradle file.
