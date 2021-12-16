@@ -1,29 +1,20 @@
-🚧 (being updated to new version of the library)
-
 Welcome to our wikis. Here you can find complete information and examples of how to use the library in the best way for your case.
 
 If you feel that some area is not explicit enough or if you find a bug, please open an issue.
 
-- [Destinations](https://github.com/raamcosta/compose-destinations/wiki/Defining-Destinations)
-	- annotation (route, start, briefly others)
-	- Generated Destination object
-	- Sealed Destination
-	- NavBackStackEntry to Destination extension function
+- [Defining Destinations](https://github.com/raamcosta/compose-destinations/wiki/Defining-Destinations)
+    - [Destination annotation](https://github.com/raamcosta/compose-destinations/wiki/Defining-Destinations#destination-annotation)
+    - [Generated Destination object](https://github.com/raamcosta/compose-destinations/wiki/Defining-Destinations#generated-destination-object)
+
+- [Destination arguments](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments)
+    - [Navigation arguments](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#navigation-arguments)
+    - [Navigation arguments class delegate](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#navigation-arguments-class-delegate)
+    - [Non-navigation parameters](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#non-navigation-parameters)
 
 - [DestinationsNavHost](https://github.com/raamcosta/compose-destinations/wiki/DestinationsNavHost)
 	- navGraph
 	- start destination
 	- rememberDestinationsNavController
-
-- [Destination arguments](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments)
-	- Nav arg types
-		- delegate
-		- argsFrom NavBackStackEntry
-		- argsFrom SavedStateHandle
-	- NavController
-	- NavBackStackEntry
-	- DestinationsNavigator
-	- DependenciesContainerBuilder
 
 - [Navigating](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
 	- invoke safe route builder
