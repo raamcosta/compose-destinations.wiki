@@ -3,6 +3,10 @@ Then you can:
 
 ```kotlin
 navigator.navigate(GreetingScreenDestination)
+
+// OR using NavController.navigateTo extension function
+
+navController.navigateTo(GreetingScreenDestination)
 ```
 
 Or if the destination has navigation arguments:
