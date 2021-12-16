@@ -11,14 +11,11 @@ If you feel that some area is not explicit enough or if you find a bug, please o
     - [Navigation arguments class delegate](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#navigation-arguments-class-delegate)
     - [Non-navigation parameters](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#non-navigation-parameters)
 
-- [DestinationsNavHost](https://github.com/raamcosta/compose-destinations/wiki/DestinationsNavHost)
-	- navGraph
-	- start destination
-	- rememberDestinationsNavController
+- [Navigating](https://github.com/raamcosta/compose-destinations/wiki/Navigating)
 
-- [Navigating](https://github.com/raamcosta/compose-destinations/wiki/Navigation)
-	- invoke safe route builder
-	- DestinationsNavigator vs NavController (navigateTo extension)
+- [NavHosts](https://github.com/raamcosta/compose-destinations/wiki/NavHosts)
+    - [DestinationsNavHost](https://github.com/raamcosta/compose-destinations/wiki/NavHosts#destinationsnavhost)
+    - [Vanilla NavHosts](https://github.com/raamcosta/compose-destinations/wiki/NavHosts#vanilla-navhosts)
 
 - [NavGraphs](https://github.com/raamcosta/compose-destinations/wiki/Navigation#nested-navigation-graphs)
 	- Object with all of them
