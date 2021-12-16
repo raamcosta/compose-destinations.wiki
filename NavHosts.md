@@ -19,7 +19,7 @@ DestinationsNavHost(navGraph = NavGraphs.root)
 
 However, you can override some defaults:
 
-- `navGraph: NavGraphSpec` - In case you have multiple top-level navigation graphs or you have disabled the generation of `NavGraphs` you can pass a specific one here. If not, it will always be `NavGraphs.root`.
+- `navGraph: NavGraphSpec` - In case you have multiple top-level navigation graphs or [you have disabled the generation of `NavGraphs`](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs#manually-defining-navigation-graphs) you can pass a specific one here. If not, it will always be `NavGraphs.root`.
 
 - `modifier: Modifier` - modifier applied to this Composable. It affects the screen Composable.
 
