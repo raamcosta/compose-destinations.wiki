@@ -63,4 +63,4 @@ NavHost( // Replace with AnimatedNavHost if you're using `animations-core`
 }
 ```
 
-If you do this, you should disable the `NavGraph`s generation. Check [here](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs) out to do that.
+If you do this, you should disable the `NavGraph`s generation. Check [here](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs#manually-defining-navigation-graphs) out to do that.
