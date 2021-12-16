@@ -18,7 +18,7 @@ In some situations, however, you might want to:
 1. Group some of your destinations in nested navigation graphs.
 2. Have multiple top-level (or "root") navigation graphs, so you can use each one in different `DestinationsNavHost` Composables.
 
-## Generating Nested Navigation Graphs
+## Generating navigation graphs
 
 By default, Compose Destinations reads info from your `@Destination` annotations to build the `NavGraphs` object.
 If you want some screens to be part of a nested navigation graph, you can use the `navGraph` argument of `@Destination` annotation:
