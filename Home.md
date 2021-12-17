@@ -17,10 +17,10 @@ If you feel that some area is not explicit enough or if you find a bug, please o
     - [DestinationsNavHost](https://github.com/raamcosta/compose-destinations/wiki/NavHosts#destinationsnavhost)
     - [Vanilla NavHosts](https://github.com/raamcosta/compose-destinations/wiki/NavHosts#vanilla-navhosts)
 
-- [NavGraphs](https://github.com/raamcosta/compose-destinations/wiki/Navigation#nested-navigation-graphs)
-	- Object with all of them
-	- Root
-	- Nested
+- [Defining your Navigation Graphs](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs)
+    - [Generating navigation graphs](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs#generating-navigation-graphs)
+    - [Manually defining navigation graphs](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs#manually-defining-navigation-graphs)
+    - ["Vanilla NavHosts"](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs#vanilla-navhosts)
 
 - [Styles & Animations](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations)
 	- BottomSheet for specific destination
