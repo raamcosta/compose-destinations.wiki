@@ -23,16 +23,11 @@ If you feel that some area is not explicit enough or if you find a bug, please o
     - ["Vanilla NavHosts"](https://github.com/raamcosta/compose-destinations/wiki/Defining-your-navigation-graphs#vanilla-navhosts)
 
 - [Styles & Animations](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations)
-	- BottomSheet for specific destination
-		- Required Accompanist Material
-		- Required modal layout at top level
-		- ColumnScope receiver
-	- Navigation animations
-		- Required Accompanist Navigation-Animation
-		- Custom animation per destination
-		- AnimatedVisibilityScope receiver
-		- Default animations
-	- Dialog for specific destination
+    - [Default Style](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#default-style)
+    - [Dialog Style](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#dialog-style)
+    - [BottomSheet Style](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#bottomsheet-style)
+    - [Animated Style](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#animated-style)
+    - [Animations setup](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#animations-setup)
 
 - [Deep Links](https://github.com/raamcosta/compose-destinations/wiki/Deep-Links)
 
