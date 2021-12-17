@@ -30,5 +30,3 @@ If you feel that some area is not explicit enough or if you find a bug, please o
     - [Animations setup](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#animations-setup)
 
 - [Deep Links](https://github.com/raamcosta/compose-destinations/wiki/Deep-Links)
-
-- Future work
