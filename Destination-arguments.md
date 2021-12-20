@@ -92,17 +92,18 @@ Even though most screen Composables will only need their navigation arguments an
 The `DestinationsNavHost` call has a `manualComposableCallsBuilder` which can be used to manually call some `Destination` Composables:
 
 ```kotlin
-//just as an example of something you might want to send to some destinations
+// Just as an example of something you might want to send to some destinations
 val scaffoldState = rememberScaffoldState()
 
 DestinationsNavHost(
     navGraph = NavGraphs.root
 ) {
-    composable(ProfileScreenDestination) { args, navBackStackEntry ->
-        ProfileScreen(
-            id = args.id,
-            groupName = args.groupName,
-            scaffoldState = scaffoldState
+    composable(SomeScreenDestination) { //this: DestinationScope<SomeScreenDestination.NavArgs>
+        SomeScreen(
+            arg1 = navArgs.arg1, // navArgs is a lazily evaluated `SomeScreenDestination.NavArgs` instance, field of `DestinationScope`
+            navigator = destinationsNavigator, // destinationsNavigator is a `DestinationsNavigator` (also lazily evaluated)
+            backStackEntry = navBackStackEntry, // navBackStackEntry is a `DestinationScope` field
+            scaffoldState = scaffoldState,
         )
     }
 }
