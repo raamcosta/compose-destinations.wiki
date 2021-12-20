@@ -167,23 +167,19 @@ If you want to use animations between screens or bottom sheet styled screens, yo
 
 
 `rememberAnimatedNavHostEngine` has a parameter to define the default animations. This will make it so that all destinations with no specified style, will actually enter and exit as defined in that parameter.
-Besides, you can also override this default for specific nested navigation graphs. If you want to do that use the last lambda parameter that is called for all nested navigation graphs. You can then return specific defaults for specific navigation graphs.
+Besides, you can also override this default for specific nested navigation graphs. If you want to do that use the `defaultAnimationsForNestedNavGraph: Map<NavGraph, NestedNavGraphDefaultAnimations>` by mapping with navigation graphs to specific default animation parameters.
+Accompanist `AnimatedNavHost` contains a `contentAlignment` parameter which you can also pass in this call as the `navHostContentAlignment`.
 
 ```kotlin
-    val navHostEngine = rememberAnimatedNavHostEngine(
-        // This is equivalent to the default when using Accompanist Navigation-Animation (that's why a pre-built instance is available)
-        // but you can also create your instances of DefaultAnimationParams here. 
-        defaultAnimationParams = DefaultAnimationParams.ACCOMPANIST_FADING,
-    ) { nestedNavGraph ->
-        if (nestedNavGraph == NavGraphs.settings) {
-            return@rememberAnimatedNavHostEngine NavGraphDefaultAnimationParams(
-                enterTransition = //...
-                exitTransition = //...
-                popEnterTransition = //...
-                popExitTransition = //...
-	    )
-        }
-
-        NavGraphDefaultAnimationParams()
-    }
+val navHostEngine = rememberAnimatedNavHostEngine(
+    navHostContentAlignment = Alignment.TopCenter,
+    rootDefaultAnimations = RootNavGraphDefaultAnimations.ACCOMPANIST_FADING, //default `rootDefaultAnimations` means no animations
+    defaultAnimationsForNestedNavGraph = mapOf(
+        NavGraphs.settings to NestedNavGraphDefaultAnimations(
+            enterTransition = { fadeIn(animationSpec = tween(2000)) },
+            exitTransition = { fadeOut(animationSpec = tween(2000)) }
+        ),
+        NavGraphs.otherNestedGraph to NestedNavGraphDefaultAnimations.ACCOMPANIST_FADING
+    ) // all other nav graphs not specified in this map, will get their animations from the `rootDefaultAnimations` above.
+)
 ```
