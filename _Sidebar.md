@@ -26,3 +26,4 @@
     - [Animations setup](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations#animations-setup)
 
 - [Deep Links](https://github.com/raamcosta/compose-destinations/wiki/Deep-Links)
+    - [Screens with mandatory Parcelable/Serializable navigation arguments](https://github.com/raamcosta/compose-destinations/wiki/Deep-Links#screens-with-mandatory-parcelableserializable-navigation-arguments)
