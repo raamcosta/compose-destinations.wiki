@@ -38,4 +38,49 @@ fun UserScreen(
 
 Besides `uriPattern`, `DeepLink` class has other ways of defining it like `action` and `mimetype`. You can read more in [official documentation](https://developer.android.com/jetpack/compose/navigation#deeplinks).
 
-Note that your screens with deep links cannot declare mandatory Parcelable/Serializable navigation arguments, since there wouldn't be a way to pass them from outside the app. There is a compile-time check for this.
+## Screens with mandatory Parcelable/Serializable navigation arguments
+
+If you have a screen that declares a mandatory navigation argument of `Parcelable`/`Serializable` type, you need to be explicit about how that type is represented in the deep link route you are expecting.
+For this, you need to use `@NavTypeSerializer` annotation in a class that implements either `ParcelableNavTypeSerializer<YOUR_NAV_ARG_TYPE> ` or `SerializableNavTypeSerializer<YOUR_NAV_ARG_TYPE>`.
+
+Example:
+```kotlin
+data class Things(
+    val thingOne: String,
+    val thingTwo: String
+)
+
+// _________________________
+
+@NavTypeSerializer
+class ThingsNavTypeSerializer : ParcelableNavTypeSerializer<Things> {
+
+    override fun toRouteString(value: Things): String {
+        return "${value.thingOne};${value.thingTwo}"
+    }
+
+    override fun fromRouteString(routeStr: String, jClass: Class<out Things>): Things {
+        return routeStr.split(";").run {
+            Things(get(0), get(1))
+        }
+    }
+}
+```
+
+After this, you'd be able to use a deep link for this destination:
+
+```kotlin
+@Destination(
+    deepLinks = [
+        DeepLink(uriPattern = "https://myapp.com/things_screen/{things}")
+    ]
+)
+@Composable
+fun ThingsScreen(
+    things: Things
+) {
+    //...
+}
+```
+
+And the link that would lead users to this screen would be `https://myapp.com/things_screen/thingOne;thingTwo`. Given the above `@NavTypeSerializer` annotated class, the navigation argument received would be created by calling the `fromRouteString` method (so in the end, it would be `Things("thingOne", "thingTwo")`).
