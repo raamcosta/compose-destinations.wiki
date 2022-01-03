@@ -1,3 +1,9 @@
+<p align="center"> 
+   <img height="250" src="https://user-images.githubusercontent.com/80427734/147891822-5cd34c80-8dca-4d34-8278-2aa3bf36913f.png"/> 
+</p>
+
+<h1 align="center">Compose Destinations</h1>
+
 Welcome to our wikis. Here you can find complete information and examples of how to use the library in the best way for your case.
 
 If you feel that some area is not explicit enough or if you find a bug, please open an issue.
