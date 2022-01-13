@@ -63,7 +63,7 @@ object ProfileScreenDestination : TypedDestination<ProfileScreenNavArgs> {
     operator fun invoke(
         arg1: Long,
         arg2: String,
-    ): Routed {
+    ): Direction {
         //...
     }
     
