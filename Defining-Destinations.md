@@ -105,7 +105,7 @@ object ProfileScreenDestination : TypedDestination<ProfileScreenNavArgs> {
 }
 ```
 
-You can invoke these `Destinations` to create a valid `Routed` object you can then pass to the navigators. Read more about navigation [here](https://github.com/raamcosta/compose-destinations/wiki/Navigation).
+You can invoke these `Destinations` to create a valid `Direction` object you can then pass to the navigators. Read more about navigation [here](https://github.com/raamcosta/compose-destinations/wiki/Navigation).
 Another reason to interact with `Destinations` is when using the `argsFrom` methods which can be used to get the navigation arguments in the form of a `data class` from either a `NavBackStackEntry` or a `SavedStateHandle`.
 
 If not using `navArgsDelegate` in the annotation, a generated class with name `NavArgs` will be nested in the `Destination`. Either way, the `argsFrom` method will return that data class containing your navigation arguments.
