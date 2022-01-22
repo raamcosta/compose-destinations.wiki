@@ -23,7 +23,7 @@ However, you can override some defaults:
 
 - `modifier: Modifier` - modifier applied to this Composable. It affects the screen Composable.
 
-- `startDestination: Destination`: used to override the start destination set in the `NavGraph` "startDestination" parameter at runtime. If you have some condition upon which you want to start on some other screen, then pass it explicitly with this parameter.
+- `startRoute: Route`: used to override the start route set in the `NavGraph` "startRoute" parameter at runtime. If you have some condition upon which you want to start on some other screen, then pass it explicitly with this parameter. `Route` is an interface only implemented by `Destination` and `NavGraph`, since both are valid to start at (if you pass a `NavGraph` then that `NavGraph`'s start destination will be the first shown).
 
 - `engine: NavHostEngine` - this is the engine that will do all the composable registering in the NavHost. The only reason to override the default here is when you're using `animations-core`, i.e, when you want to animate between screens or have Bottom Sheet destinations. If that is your case, then call `rememberAnimatedNavHostEngine` and pass the result here. Read more [here](https://github.com/raamcosta/compose-destinations/wiki/Styles-and-Animations)
 
