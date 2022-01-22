@@ -4,7 +4,7 @@ Here is what the class looks like:
 ```kotlin
 data class NavGraph(
     override val route: String,
-    override val startDestination: Destination,
+    override val startRoute: Route, // Route is implemented by NavGraph and Destination
     val destinations: List<Destination>,
     override val nestedNavGraphs: List<NavGraph> = emptyList()
 ): NavGraphSpec {
@@ -54,7 +54,7 @@ ksp {
     arg("compose-destinations.generateNavGraphs", "false")
 }
 ```
-If you disable this task, Compose Destinations will print some warnings if you are using "navGraph" or "startDestination" in any `@Destination` annotation (since these will be ignored).
+If you disable this task, Compose Destinations will print some warnings if you are using "navGraph" or "start" in any `@Destination` annotation (since these will be ignored).
 
 ## "Vanilla NavHosts"
 
