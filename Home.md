@@ -18,6 +18,7 @@ If you feel that some area is not explicit enough or if you find a bug, please o
     - [Non-navigation parameters](https://github.com/raamcosta/compose-destinations/wiki/Destination-arguments#non-navigation-parameters)
 
 - [Navigating](https://github.com/raamcosta/compose-destinations/wiki/Navigating)
+    - [Navigating back with a result](https://github.com/raamcosta/compose-destinations/wiki/Navigating#navigating-back-with-a-result)
 
 - [NavHosts](https://github.com/raamcosta/compose-destinations/wiki/NavHosts)
     - [DestinationsNavHost](https://github.com/raamcosta/compose-destinations/wiki/NavHosts#destinationsnavhost)
