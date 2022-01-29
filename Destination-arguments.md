@@ -87,6 +87,8 @@ Compose Destinations supports some of these out of the box:
 
 - `NavBackStackEntry` - the back stack entry correspondent to the destination composable. You should avoid depending on this directly.
 
+- `ResultBackNavigator` / `ResultRecipient` - needed for sending results back from a destination to the previous one. Read more [here](https://github.com/raamcosta/compose-destinations/wiki/Navigating#navigating-back-with-a-result)
+
 Even though most screen Composables will only need their navigation arguments and some of the components mentioned above, if you have a scenario where you need to pass something else, you can manually call screen Composables.
 
 The `DestinationsNavHost` call has a `manualComposableCallsBuilder` which can be used to manually call some `Destination` Composables:
@@ -104,6 +106,8 @@ DestinationsNavHost(
             navigator = destinationsNavigator, // destinationsNavigator is a `DestinationsNavigator` (also lazily evaluated)
             backStackEntry = navBackStackEntry, // navBackStackEntry is a `DestinationScope` field
             scaffoldState = scaffoldState,
+            resultBackNavigator = resultBackNavigator(), // needed if "SomeScreen" needs to send argument back to previous screen
+            resultRecipient = resultRecipient(), // needed if "SomeScreen" needs to receive results from a forward screen
         )
     }
 }
