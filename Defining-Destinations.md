@@ -67,7 +67,9 @@ object ProfileScreenDestination : TypedDestination<ProfileScreenNavArgs> {
         //...
     }
     
-    override val route: String = //...
+    override val routeId = //
+
+    override val route: String = "$routeId//..."
     
     override val arguments get() = listOf(
         navArgument("arg1") {
@@ -87,10 +89,8 @@ object ProfileScreenDestination : TypedDestination<ProfileScreenNavArgs> {
     override val style = //...
 
     @Composable
-    override fun Content(
-        navController: NavHostController,
-        navBackStackEntry: NavBackStackEntry,
-        dependencyContainer: DestinationDependenciesContainer
+    override fun DestinationScope<ProfileScreenNavArgs>.Content(
+        dependenciesContainerBuilder: DependenciesContainerBuilder<ProfileScreenNavArgs>.() -> Unit
     ) {
         //...
     }
