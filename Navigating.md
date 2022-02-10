@@ -14,7 +14,13 @@ Or if the destination has navigation arguments:
 ```kotlin
 //all arguments will be available in the invoke function, including the default values
 navigator.navigate(ProfileScreenDestination(id = 1))
+
+//OR
+
+navController.navigateTo(ProfileScreenDestination(id = 1))
 ```
+
+**Note** that `DestinationsNavigator` is meant only for navigating from one screen to another. If you need some kind of "top-level" navigation (example: Bottom navigation bar, App drawer, etc) you should use the same `NavController` instance you pass to `DestinationsNavHost`.
 
 #### Reason for DestinationsNavigator vs NavController
 It is good practice to not depend directly on `NavController` on your Composeables. You can opt to use `DestinationsNavigator` instead, which is an interface wrapper of `NavController`. Making use of this dependency inversion principle allows you to easily pass an empty implementation (one is available already `EmptyDestinationsNavigator`) for previews or testing.
@@ -24,10 +30,10 @@ It is good practice to not depend directly on `NavController` on your Composeabl
 
 #### Avoiding duplicate navigation
 
-If you dig around official Compose Samples, you will see this pattern of checking the state of the current `NavBackStackEntry` and only navigating if it is `RESUMED`. By default, `DestinationsNavigator` will avoid duplicate navigation calls by using this same pattern under the hood. If for any reason, you do want to allow the user to navigate multiple times (adding the Composable to the stack multiple times), you can pass the appropriate boolean to the `navigate` call:
+If you dig around official Compose Samples, you will see this pattern of checking the state of the current `NavBackStackEntry` and only navigating if it is `RESUMED`. `DestinationsNavigator` can avoid duplicate navigation calls by using this same pattern under the hood if you simply pass `onlyIfResumed = true` to the navigate call like this:
 
 ```kotlin
-navigator.navigate(ProfileScreenDestination(id = 1), onlyIfResumed = false)
+navigator.navigate(ProfileScreenDestination(id = 1), onlyIfResumed = true)
 ```
 
 ### Navigating back with a result
