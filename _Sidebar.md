@@ -32,3 +32,4 @@
 - [Code generating Configurations](https://github.com/raamcosta/compose-destinations/wiki/Code-generating-Configurations)
     - [Generated files package name](https://github.com/raamcosta/compose-destinations/wiki/Code-generating-Configurations#generated-files-package-name)
     - [Disabling NavGraphs generation](https://github.com/raamcosta/compose-destinations/wiki/Code-generating-Configurations#disabling-navgraphs-generation)
+    - [Multi module](https://github.com/raamcosta/compose-destinations/wiki/Code-generating-Configurations#multi-module-configs)
